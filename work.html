@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My work · Lithika Jadav Malothu</title>
-<meta name="description" content="Projects by Lithika Jadav Malothu: Pathfinder, CarbonTrace, a battery storage optimizer, cloud cost allocation and air quality prediction.">
+<meta name="description" content="Projects by Lithika Jadav Malothu: an EV plug-in predictor, Pathfinder, CarbonTrace, a battery storage optimizer, cloud cost allocation and air quality prediction.">
 <meta property="og:title" content="My work · Lithika Jadav Malothu">
-<meta property="og:description" content="Projects by Lithika Jadav Malothu: Pathfinder, CarbonTrace, a battery storage optimizer, cloud cost allocation and air quality prediction.">
+<meta property="og:description" content="Projects by Lithika Jadav Malothu: an EV plug-in predictor, Pathfinder, CarbonTrace, a battery storage optimizer, cloud cost allocation and air quality prediction.">
 <meta property="og:image" content="https://lithikajmalothu-16.github.io/assets/img/lithika.jpg">
 <meta name="theme-color" content="#3F72A8">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
 <nav class="nav" aria-label="Pages">
 <a href="index.html">home</a>
 <a href="work.html" aria-current="page">my work</a>
-<a href="about.html">about + now</a>
+<a href="about.html">about</a>
 </nav>
 </div>
 </header>
@@ -43,13 +43,27 @@
 
 <section class="projects">
 <article class="proj featured open" data-reveal style="--i:0">
+<button type="button" class="proj-head" aria-expanded="true" aria-controls="p-ev-plugin-predictor">
+<svg class="proj-icon draw" viewBox="0 0 120 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#FBF3E2" stroke-width="3"><path d="M10 52 L16 34 Q19 26 28 26 H66 Q74 26 80 34 L88 44 H98 Q106 44 106 52 V58 H10 Z" fill="#8EDB9B"/><circle cx="30" cy="60" r="8" fill="#3F72A8"/><circle cx="84" cy="60" r="8" fill="#3F72A8"/><path d="M106 50 Q114 50 114 40 V18"/><path d="M110 18 V10 M118 18 V10 M108 18 H120"/><path d="M58 8 Q66 2 72 8 Q66 14 72 20" stroke-dasharray="3 5"/></svg>
+<span class="proj-title"><span class="badge">newest!</span><span class="name">Will This EV Plug In Tonight?</span><span class="sub">ML forecasting · Python, XGBoost, PyTorch GRU, SHAP · U.S. DOE EV WATTS data</span></span>
+<span class="plus" aria-hidden="true"></span>
+</button>
+<div class="proj-body" id="p-ev-plugin-predictor"><div><div class="proj-inner">
+<ul class="pts"><li><b>Problem</b><span>Managed-charging programs need to know how much flexible EV load they'll have overnight, but only 1 in 10 vehicle-nights ends in a plug-in.</span></li><li><b>What I did</b><span>Predicted, at 6 PM, whether each vehicle plugs in before 6 AM, using 340,387 real vehicle-nights from 662 EVs, and scored six models on 100 vehicles never seen in training.</span></li><li><b>How I solved it</b><span>XGBoost on driving, battery and habit features, a GRU on raw 28-day histories, then a blend of the two. Tests block any input not known by 6 PM, and confidence intervals come from resampling whole vehicles.</span></li><li><b>What I used</b><span>Python, pandas, scikit-learn, XGBoost, PyTorch, SHAP, pytest, GitHub Actions</span></li></ul>
+<figure class="shot chart"><a href="assets/img/projects/ev-plugin-predictor.webp" target="_blank" rel="noopener"><img src="assets/img/projects/ev-plugin-predictor.webp" alt="Bar chart of PR-AUC on 100 held-out vehicles: habit rule 0.599, logistic regression 0.675, random forest 0.754, XGBoost 0.760, GRU 0.761, XGBoost plus GRU blend 0.768, next to precision-recall curves." loading="lazy" decoding="async"></a><figcaption>six models on 100 held-out vehicles: the blend wins</figcaption></figure>
+<div class="stats"><p class="stat"><strong data-count>0.768</strong>PR-AUC (random guessing: 0.11)</p><p class="stat"><strong data-count>&lt;1 pt</strong>calibration error</p><p class="stat"><strong data-count>1.16</strong>cars off per night, fleet forecast</p></div>
+<div class="proj-links"><a class="" href="https://github.com/lithikajmalothu-16/ev-plugin-predictor">code →</a></div>
+</div></div></div>
+</article>
+<article class="proj featured open" data-reveal style="--i:0">
 <button type="button" class="proj-head" aria-expanded="true" aria-controls="p-pathfinder">
 <svg class="proj-icon draw" viewBox="0 0 120 76" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#FBF3E2" stroke-width="3"><path d="M60 72 Q30 40 30 26 Q30 6 60 6 Q90 6 90 26 Q90 40 60 72 Z" fill="#8EDB9B"/><circle cx="60" cy="26" r="9"/><path d="M8 66 Q30 56 44 62 M76 62 Q96 54 112 64" stroke-dasharray="4 6"/></svg>
-<span class="proj-title"><span class="badge">newest!</span><span class="name">Pathfinder</span><span class="sub">AI agents + full stack · React, FastAPI, Gemini · HackPerimeter 2026</span></span>
+<span class="proj-title"><span class="name">Pathfinder</span><span class="sub">AI agents + full stack · React, FastAPI, Gemini · HackPerimeter 2026</span></span>
 <span class="plus" aria-hidden="true"></span>
 </button>
 <div class="proj-body" id="p-pathfinder"><div><div class="proj-inner">
 <ul class="pts"><li><b>Problem</b><span>GSU's student support is scattered across dozens of sites, and 65% of students in a Hope Center survey didn't know it existed.</span></li><li><b>What I did</b><span>Built a chat app with Manjunath Ande in 13 hours at HackPerimeter 2026 that turns a student's goal into matching programs, people and events.</span></li><li><b>How I solved it</b><span>Six agents with one job each. Every fact must match a word-for-word quote from gsu.edu, a checker cuts unsupported sentences, and scheduled re-crawls alert students to new matches.</span></li><li><b>What I used</b><span>React, TypeScript, Tailwind, FastAPI, SQLite FTS5, Gemini with Groq failover, Vercel, Render</span></li></ul>
+<figure class="shot"><a href="assets/img/projects/pathfinder.webp" target="_blank" rel="noopener"><img src="assets/img/projects/pathfinder.webp" alt="Pathfinder chat screen: a student asks how to turn a side hustle into a business and gets two verified GSU cards, LaunchGSU and the Entrepreneurship and Innovation Institute, each with a quoted source." loading="lazy" decoding="async"></a><figcaption>the chat: every card is quoted word for word from gsu.edu</figcaption></figure>
 <div class="stats"><p class="stat"><strong data-count>13 hrs</strong>built, 8 AM to 9 PM</p><p class="stat"><strong data-count>6</strong>agents, one job each</p><p class="stat"><strong data-count>7</strong>GSU campuses covered</p></div>
 <div class="proj-links"><a class="live" href="https://perimeter-hackathon-project.vercel.app">try it live →</a><a class="" href="https://github.com/lithikajmalothu-16/perimeter-hackathon-project">code →</a></div>
 </div></div></div>
@@ -62,6 +76,7 @@
 </button>
 <div class="proj-body" id="p-carbontrace"><div><div class="proj-inner">
 <ul class="pts"><li><b>Problem</b><span>Companies must report their suppliers' emissions, but that data arrives as messy PDFs and spreadsheets checked by hand, and auditors can't trace numbers back to the source.</span></li><li><b>What I did</b><span>Built an end-to-end review app for a sustainability team: upload, review queue, audit trail and CSV export. Presented it at GSU Robinson's AI Showcase.</span></li><li><b>How I solved it</b><span>Document AI reads each file, Python rules catch unit errors, duplicates and hidden prompt injections, an AI agent investigates anomalies, and a human makes the final call, with every number linked to its source page.</span></li><li><b>What I used</b><span>Azure OpenAI, Azure AI Document Intelligence, Python, FastAPI, SQLite, Azure App Service</span></li></ul>
+<figure class="shot"><a href="assets/img/projects/carbontrace.webp" target="_blank" rel="noopener"><img src="assets/img/projects/carbontrace.webp" alt="CarbonTrace review page for Atlas Metals: extracted electricity values with source pages, and a rule check flagging a 1,016x unit error." loading="lazy" decoding="async"></a><figcaption>catching the kWh-as-MWh error on a supplier file</figcaption></figure>
 <div class="stats"><p class="stat"><strong data-count>8 / 8</strong>test files matched the answer key</p><p class="stat"><strong data-count>1,000x</strong>kWh-as-MWh error caught</p></div>
 <div class="proj-links"><a class="live" href="https://carbontrace-lj-eafvdrhmgagyfhcu.centralus-01.azurewebsites.net/">try it live →</a><a class="" href="https://github.com/lithikajmalothu-16/carbontrace">code →</a></div>
 </div></div></div>
@@ -74,8 +89,9 @@
 </button>
 <div class="proj-body" id="p-battery-storage-optimizer"><div><div class="proj-inner">
 <ul class="pts"><li><b>Problem</b><span>A grid battery only earns money if it charges when power is cheap and sells when it's expensive, but tomorrow's prices are unknown.</span></li><li><b>What I did</b><span>Built a day-ahead price forecast and a dispatch model, backtested over 72 days.</span></li><li><b>How I solved it</b><span>LightGBM forecasts hourly prices, then a linear program turns the forecast into a charge and discharge schedule.</span></li><li><b>What I used</b><span>Python, LightGBM, PuLP, U.S. EIA data</span></li></ul>
+<figure class="shot chart"><a href="assets/img/projects/battery-storage-optimizer.webp" target="_blank" rel="noopener"><img src="assets/img/projects/battery-storage-optimizer.webp" alt="Chart of one test day: actual vs forecast electricity price, with the battery charging in cheap early hours and discharging at the evening peak." loading="lazy" decoding="async"></a><figcaption>one test day: charge when cheap, sell at the evening peak</figcaption></figure>
 <div class="stats"><p class="stat"><strong data-count>58%</strong>lower forecast error</p><p class="stat"><strong data-count>66.5%</strong>of perfect-foresight profit</p></div>
-<div class="proj-links"><a class="" href="https://github.com/lithikajmalothu-16">code →</a></div>
+<div class="proj-links"><a class="live" href="https://battery-arbitrage-lithika.streamlit.app/">try it live →</a><a class="" href="https://github.com/lithikajmalothu-16/battery-arbitrage-optimizer">code →</a></div>
 </div></div></div>
 </article>
 <article class="proj" data-reveal style="--i:1">

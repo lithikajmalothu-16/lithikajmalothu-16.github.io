@@ -184,16 +184,4 @@
     });
   });
 
-  var countEl = $('#done-count');
-  var todos = $$('.todo');
-  todos.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var on = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (countEl) {
-        countEl.textContent = todos.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; }).length;
-        bump(countEl.parentNode);
-      }
-    });
-  });
 })();
