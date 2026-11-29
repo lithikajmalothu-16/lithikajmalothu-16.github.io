@@ -367,16 +367,16 @@ section { position: relative; }
 
 .vols { grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); }
 .vols .hobby h3 { font-size: clamp(34px, 3.4vw, 44px); overflow-wrap: normal; hyphens: none; }
-.shelf-title { font-family: var(--display); font-weight: 700; font-size: 44px; margin: 48px 0 18px; }
-.shelf { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-end; }
-.book { position: relative; width: 190px; min-height: 250px; padding: 22px 18px 18px 34px; background: var(--bg); color: var(--ink-b); border-radius: 6px 14px 14px 6px; box-shadow: 8px 10px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; transform: rotate(var(--rot)); transition: transform .5s var(--spring); }
+.shelf-title { font-family: var(--display); font-weight: 700; font-size: clamp(48px, 5vw, 60px); margin: 56px 0 18px; display: flex; align-items: flex-end; gap: 12px; }
+.shelf { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.book { position: relative; width: 170px; min-height: 0; padding: 16px 12px 12px 26px; background: var(--bg); color: var(--ink-b); border-radius: 6px 14px 14px 6px; box-shadow: 8px 10px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; transform: rotate(var(--rot)); transition: transform .5s var(--spring); }
 .book:hover { transform: rotate(0) translateY(-10px); }
 .book .spine { position: absolute; left: 12px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: currentColor; opacity: .5; }
-.book h3 { font-family: var(--display); font-weight: 700; font-size: 38px; line-height: .95; margin: 0; }
-.book .author { margin-top: auto; font-size: 18px; }
-.book.photo { width: 300px; padding: 12px 12px 16px; border-radius: 10px; gap: 6px; }
-.book.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 20%; border-radius: 6px; margin-bottom: 6px; }
-.book.photo h3 { font-size: 32px; }
+.book h3 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: .95; margin: 0; }
+.book .author { margin-top: auto; font-size: 15px; }
+.book.photo { width: 170px; padding: 8px 8px 10px; border-radius: 10px; gap: 4px; }
+.book.photo img { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; object-position: center 20%; border-radius: 6px; margin-bottom: 4px; }
+.book.photo h3 { font-size: 24px; }
 .vol-intro { margin: 0 0 28px; max-width: 760px; font-size: 22px; line-height: 1.45; }
 .vol-date { align-self: flex-start; background: var(--ink); color: var(--cream); padding: 4px 14px; border-radius: 999px; font-size: 17px; transform: rotate(-2deg); }
 .vol-link { margin-top: auto; color: var(--ink); font-size: 20px; }
@@ -386,6 +386,10 @@ section { position: relative; }
   .stack-row h3 { flex-basis: 100%; }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proj-icon { width: 76px; height: 50px; }
+  .shelf { flex-wrap: nowrap; gap: 8px; }
+  .book, .book.photo { flex: 1 1 0; width: auto; min-width: 0; }
+  .book { padding-left: 18px; } .book .spine { left: 7px; }
+  .book h3 { font-size: 20px; } .book.photo h3 { font-size: 18px; } .book .author { font-size: 12px; }
   .step { width: 140px; height: 126px; font-size: 28px; }
   .step-wrap svg { display: none; }
   .exp-side { flex-direction: row; flex-wrap: wrap; align-items: center; flex-basis: 100%; }
