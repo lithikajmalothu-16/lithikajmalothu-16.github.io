@@ -377,6 +377,14 @@ section { position: relative; }
 .book.photo { width: 170px; padding: 8px 8px 10px; border-radius: 10px; gap: 4px; }
 .book.photo img { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; object-position: center 20%; border-radius: 6px; margin-bottom: 4px; }
 .book.photo h3 { font-size: 24px; }
+.watch summary { cursor: pointer; list-style: none; font-size: 20px; text-decoration: underline; text-underline-offset: 4px; }
+.watch summary::-webkit-details-marker { display: none; }
+.watch[open] summary { margin-bottom: 8px; }
+.watch ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.watch li { display: flex; flex-direction: column; padding-left: 18px; position: relative; }
+.watch li::before { content: "▸"; position: absolute; left: 0; top: 1px; }
+.watch a { color: var(--ink); font-size: 19px; }
+.watch li span { font-size: 16px; opacity: .8; }
 .vol-intro { margin: 0 0 28px; max-width: 760px; font-size: 22px; line-height: 1.45; }
 .vol-date { align-self: flex-start; background: var(--ink); color: var(--cream); padding: 4px 14px; border-radius: 999px; font-size: 17px; transform: rotate(-2deg); }
 .vol-link { margin-top: auto; color: var(--ink); font-size: 20px; }
