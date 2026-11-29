@@ -365,6 +365,11 @@ section { position: relative; }
 .hobby p { margin: 0; font-size: 21px; }
 .bg-sun { background: var(--sun); } .bg-mint { background: var(--mint); } .bg-cream { background: var(--cream); }
 
+.vols { grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); }
+.vols .hobby h3 { font-size: clamp(34px, 3.4vw, 44px); overflow-wrap: normal; hyphens: none; }
+.vol-intro { margin: 0 0 28px; max-width: 760px; font-size: 22px; line-height: 1.45; }
+.vol-date { align-self: flex-start; background: var(--ink); color: var(--cream); padding: 4px 14px; border-radius: 999px; font-size: 17px; transform: rotate(-2deg); }
+.vol-link { margin-top: auto; color: var(--ink); font-size: 20px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
